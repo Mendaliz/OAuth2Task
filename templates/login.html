@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | Drive Browser</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="card auth-card">
+        <h1>Login to Google</h1>
+        {% if user %}
+        <p>{{ user.name }} ({{ user.email }})</p>
+        {% endif %}
+        <p>For viewing Google Drive data, please authenticate via OAuth.</p>
+        <div class="actions">
+          {% if is_logged_in %}
+          <a class="btn btn-primary" href="{{ url_for('files') }}">Go to Files</a>
+          <a class="btn btn-ghost" href="{{ url_for('logout') }}">Reset Session</a>
+          {% else %}
+          <a class="btn btn-google" href="{{ url_for('auth_google') }}">Login with Google</a>
+          {% endif %}
+          <a class="btn btn-ghost" href="{{ url_for('index') }}">Home</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

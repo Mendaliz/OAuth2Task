@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drive Browser</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="card hero">
+        <h1>Google Drive Browser</h1>
+        {% if user %}
+        <p>{{ user.name }} ({{ user.email }})</p>
+        {% endif %}
+        <div class="actions">
+          {% if is_logged_in %}
+          <a class="btn btn-primary" href="{{ url_for('files') }}">Open Files</a>
+          <a class="btn btn-ghost" href="{{ url_for('logout') }}">Logout</a>
+          {% else %}
+          <a class="btn btn-primary" href="{{ url_for('login_page') }}">Login</a>
+          {% endif %}
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

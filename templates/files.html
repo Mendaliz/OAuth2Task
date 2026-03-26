@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drive Browser</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="shell shell-wide">
+      <section class="card files-card">
+        <header class="files-header">
+          <div>
+            <h1>Google Drive</h1>
+            {% if user %}
+            <p>{{ user.name }} ({{ user.email }})</p>
+            {% endif %}
+            <p>Current directory: <strong>{{ current_folder_name }}</strong></p>
+          </div>
+          <div class="actions">
+            {% if not is_root and back_folder_id %}
+            <a class="btn btn-ghost" href="{{ url_for('files', folder=back_folder_id) }}">Back</a>
+            {% endif %}
+            <a class="btn btn-ghost" href="{{ url_for('index') }}">Home</a>
+            <a class="btn btn-ghost" href="{{ url_for('logout') }}">Logout</a>
+          </div>
+        </header>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Size</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in items %}
+              <tr>
+                <td>{{ item.name }}</td>
+                <td>{% if item.is_folder %}Folder{% else %}File{% endif %}</td>
+                <td>{% if item.size %}{{ item.size }} bytes{% else %}-{% endif %}</td>
+                <td>
+                  {% if item.is_folder %}
+                  <a class="table-link" href="{{ url_for('files', folder=item.id, back=current_folder_id) }}">Open</a>
+                  {% elif item.web_view_link %}
+                  <a class="table-link" href="{{ item.web_view_link }}" target="_blank" rel="noopener noreferrer">Open</a>
+                  {% else %}
+                  -
+                  {% endif %}
+                </td>
+              </tr>
+              {% else %}
+              <tr>
+                <td colspan="4" class="empty">There is nothing in this folder yet.</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

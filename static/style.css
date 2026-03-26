@@ -1,0 +1,204 @@
+:root {
+  --bg-1: #f4f7ff;
+  --bg-2: #e8eefc;
+  --surface: #ffffff;
+  --text: #172036;
+  --muted: #5b6785;
+  --primary: #1d4ed8;
+  --primary-2: #1537a3;
+  --ring: rgba(29, 78, 216, 0.25);
+  --border: #dce4fb;
+  --success: #0f8a5f;
+  --shadow: 0 18px 40px rgba(19, 38, 84, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", "Noto Sans", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 12% 10%, #ffffff 0%, transparent 28%),
+    radial-gradient(circle at 90% 20%, #dde8ff 0%, transparent 36%),
+    linear-gradient(135deg, var(--bg-1), var(--bg-2));
+}
+
+.shell {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 20px;
+}
+
+.shell-wide {
+  max-width: 1120px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 28px;
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: 2rem;
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.hero,
+.auth-card {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  padding: 10px 16px;
+  transition: background-color 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-2);
+}
+
+.btn-google {
+  background: #fff;
+  color: #212121;
+  border-color: #d5d5d5;
+}
+
+.btn-google:hover {
+  background: #f7f7f7;
+}
+
+.btn-ghost {
+  background: #f3f6ff;
+  color: #2a4075;
+  border-color: #d7e0fa;
+}
+
+.btn-ghost:hover {
+  background: #e9efff;
+}
+
+.files-card {
+  padding: 20px;
+}
+
+.files-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.files-header h1 {
+  font-size: 1.65rem;
+  margin-bottom: 6px;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid #eaf0ff;
+  font-size: 0.95rem;
+}
+
+th {
+  background: #f8faff;
+  color: #36508c;
+  font-weight: 700;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+.table-link {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.table-link:hover {
+  text-decoration: underline;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 18px 14px;
+}
+
+@media (max-width: 760px) {
+  .shell {
+    padding: 28px 14px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .files-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  th,
+  td {
+    font-size: 0.9rem;
+    padding: 10px;
+  }
+}
